@@ -23,7 +23,7 @@ tags:
 # Clearance
 
 [![CI](https://github.com/NagaYu/clearance/actions/workflows/ci.yml/badge.svg)](https://github.com/NagaYu/clearance/actions/workflows/ci.yml)
-[![Space](https://img.shields.io/badge/%F0%9F%A4%97%20Demo-Hugging%20Face%20Space-blue)](https://huggingface.co/spaces/NagaYu/clearance)
+[![Dataset](https://img.shields.io/badge/%F0%9F%A4%97%20Dataset-clearance--bench-blue)](https://huggingface.co/datasets/NagaYu/clearance-bench)
 [![License](https://img.shields.io/badge/license-Apache--2.0-green)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.10%2B-blue)](pyproject.toml)
 
@@ -63,6 +63,23 @@ Then watch a revocation actually take effect:
 ```bash
 clearance demo --scale small
 ```
+
+## Interactive demo
+
+`app.py` is a Gradio app: pick a role, ask a question, press **Revoke this
+role's project access**, and watch the baseline keep serving the summary it
+wrote beforehand while Clearance redacts it.
+
+```bash
+pip install -r requirements.txt
+python app.py                       # http://127.0.0.1:7860
+CLEARANCE_SCALE=smoke python app.py # faster startup, smaller corpus
+```
+
+The repository carries Hugging Face Space front matter and deploys as-is, but it
+is **not currently hosted**: Hugging Face requires a PRO subscription to run
+Gradio Spaces even on free CPU hardware. To host your own, subscribe and push
+this repo to a Space — no code changes needed.
 
 ---
 
@@ -397,23 +414,40 @@ were installed.
 
 ## Dataset
 
-The corpus is **generated, not distributed** — it is a deterministic function of
-a seed, so regenerating it is exact and there is nothing to download:
+**[🤗 NagaYu/clearance-bench](https://huggingface.co/datasets/NagaYu/clearance-bench)**
+— the `medium` corpus, published as six configs:
 
-```bash
-python scripts/build_bench.py --scale medium          # writes Parquet + a dataset card locally
+```python
+from datasets import load_dataset
+
+chunks = load_dataset("NagaYu/clearance-bench", "chunks", split="train")   # 14,067
+cases  = load_dataset("NagaYu/clearance-bench", "revocation_cases", split="train")
 ```
 
-Six configs: `documents`, `chunks`, `principals`, `access_events`, `queries`,
-`revocation_cases`. To publish your own copy to the Hub:
+| Config | Rows | What it is |
+|---|---:|---|
+| `documents` | 4,000 | Documents with ACL (`allow_tokens`, `min_level`, embargo window) |
+| `chunks` | 14,067 | Indexed units; `canary` is a unique marker for exact leak detection |
+| `principals` | 600 | Departments, projects, clearance levels, capability tokens |
+| `access_events` | 72 | The authority timeline as generated: time-limited secondment grants that expire on their own |
+| `queries` | 240 | Evaluation queries; `kind` is `normal` or `probe` |
+| `revocation_cases` | 50 | Triples where a revocation provably removes retrieved content |
+
+`access_events` contains only `grant` rows by design: revocations are *replayed*
+at evaluation time from `revocation_cases`, so that each condition is measured
+against the same withdrawal on a directory it has not already mutated.
+
+The corpus is also **generated rather than downloaded** — it is a deterministic
+function of a seed, so `SynthConfig(seed=7)` reproduces it byte for byte:
 
 ```bash
-python scripts/build_bench.py --scale medium --repo-id <you>/clearance-bench --push
+python scripts/build_bench.py --scale medium                                  # local only
+python scripts/build_bench.py --scale medium --repo-id <you>/bench --push     # publish
 ```
 
-**Publishing is opt-in.** Without `--push` nothing leaves the machine, and
-`--push` additionally requires `HF_TOKEN` in the environment. No dataset is
-published from this repository by default.
+**Publishing is opt-in.** Without `--push` nothing leaves the machine; `--push`
+additionally requires credentials (`HF_TOKEN`, or a stored `huggingface-cli
+login`).
 
 ---
 

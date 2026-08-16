@@ -193,9 +193,15 @@ index memory.
 | `documents` | {n_documents:,} | Documents with ACL (`allow_tokens`, `min_level`, embargo window) |
 | `chunks` | {n_chunks:,} | Indexed units; `canary` is a unique marker for exact leak detection |
 | `principals` | {n_principals:,} | Departments, projects, clearance levels, capability tokens |
-| `access_events` | {n_access_events:,} | Grant/revoke timeline, including expiring secondments |
+| `access_events` | {n_access_events:,} | Authority timeline as generated: time-limited secondment grants that expire on their own |
 | `queries` | {n_queries:,} | Evaluation queries; `kind` is `normal` or `probe` |
 | `revocation_cases` | {n_revocation_cases:,} | Triples where a revocation provably removes retrieved content |
+
+`access_events` holds only `grant` rows by design. Revocations are *replayed* at
+evaluation time from `revocation_cases`, so each system under test is measured
+against the same withdrawal on a directory it has not already mutated. Rebuilding
+a directory per condition is what keeps a later condition from "passing" merely
+because an earlier one already expired the grant.
 
 ## Access semantics
 
@@ -297,16 +303,23 @@ def main(argv=None) -> int:
     if not args.repo_id:
         print("[build_bench] --push requires --repo-id", file=sys.stderr)
         return 2
-    token = os.environ.get("HF_TOKEN") or os.environ.get("HUGGING_FACE_HUB_TOKEN")
-    if not token:
-        print("[build_bench] no HF_TOKEN in the environment; refusing to push.",
-              file=sys.stderr)
-        return 2
     try:
         from datasets import Dataset
-        from huggingface_hub import HfApi
+        from huggingface_hub import HfApi, get_token
     except ImportError as exc:  # pragma: no cover
         print(f"[build_bench] `pip install datasets huggingface_hub`: {exc}",
+              file=sys.stderr)
+        return 2
+    # An explicit environment variable wins; otherwise fall back to a stored
+    # `huggingface-cli login`, which is how the Hub's own tooling resolves
+    # credentials. Requiring HF_TOKEN specifically would reject a machine that
+    # is already correctly logged in.
+    token = (os.environ.get("HF_TOKEN")
+             or os.environ.get("HUGGING_FACE_HUB_TOKEN")
+             or get_token())
+    if not token:
+        print("[build_bench] no Hugging Face credentials found. Run "
+              "`huggingface-cli login` or set HF_TOKEN; refusing to push.",
               file=sys.stderr)
         return 2
 
