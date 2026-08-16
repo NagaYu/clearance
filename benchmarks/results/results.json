@@ -1,0 +1,1774 @@
+{
+  "meta": {
+    "scale": "medium",
+    "n_docs": 4000,
+    "n_chunks": 14067,
+    "n_principals": 600,
+    "dim": 192,
+    "seed": 7,
+    "k": 10,
+    "python": "3.13.5",
+    "platform": "macOS-26.6.1-arm64-arm-64bit-Mach-O",
+    "numpy": "2.3.3",
+    "elapsed_s": 206.4,
+    "data": "100% synthetic (clearance.synth); no real corpora or ACLs"
+  },
+  "index": {
+    "reports": {
+      "structural_isolation": {
+        "strategy": "structural_isolation",
+        "n_vectors_stored": 14067,
+        "vector_mb": 10.803,
+        "graph_mb": 1.113,
+        "metadata_mb": 0.904,
+        "total_mb": 12.821,
+        "build_seconds": 10.53,
+        "n_subindexes": 803,
+        "projected": false,
+        "reduction_vs_per_tenant": 0.996375
+      },
+      "single_index_app_filter": {
+        "strategy": "single_index_app_filter",
+        "n_vectors_stored": 14067,
+        "vector_mb": 10.803,
+        "graph_mb": 2.271,
+        "metadata_mb": 0.675,
+        "total_mb": 13.75,
+        "build_seconds": 31.856,
+        "n_subindexes": 1,
+        "projected": false,
+        "reduction_vs_per_tenant": 0.996112
+      },
+      "per_tenant_index": {
+        "strategy": "per_tenant_index",
+        "n_vectors_stored": 3771753,
+        "vector_mb": 2896.706,
+        "graph_mb": 609.593,
+        "metadata_mb": 30.174,
+        "total_mb": 3536.474,
+        "build_seconds": 8037.576,
+        "n_subindexes": 600,
+        "projected": true,
+        "reduction_vs_per_tenant": 0.0
+      }
+    },
+    "lattice": {
+      "n_compartments": 803,
+      "n_chunks": 14067,
+      "policies_per_chunk": 0.057084,
+      "chunks_per_compartment_mean": 17.51805728518057,
+      "chunks_per_compartment_p95": 75.79999999999973,
+      "largest_compartment": 281,
+      "n_graph_compartments": 42,
+      "n_flat_compartments": 761,
+      "mean_tokens_per_compartment": 1.9514321295143213,
+      "n_tokens": 39
+    },
+    "edge_containment": {
+      "edges_checked": 172676,
+      "violations": 0,
+      "contained": true
+    },
+    "acl_overlap": {
+      "n_principals": 600,
+      "n_distinct_tokens": 39,
+      "mean_tokens_per_principal": 5.513333333333334,
+      "max_tokens_per_principal": 9,
+      "mean_holders_per_token": 84.82051282051282,
+      "most_shared_tokens": [
+        [
+          "org:all",
+          600
+        ],
+        [
+          "region:apac",
+          165
+        ],
+        [
+          "region:amer",
+          155
+        ],
+        [
+          "region:latam",
+          151
+        ],
+        [
+          "region:emea",
+          129
+        ],
+        [
+          "dept:sales",
+          85
+        ],
+        [
+          "dept:legal",
+          83
+        ],
+        [
+          "dept:research",
+          79
+        ]
+      ]
+    },
+    "mean_replication_factor": 268.128,
+    "note": "per_tenant_index is measured on a sample of 10 principals and projected to 600 by visible-set size; projected=true in its row."
+  },
+  "recall": {
+    "k": 10,
+    "n_queries": 40,
+    "rows": [
+      {
+        "visibility_target": 0.5,
+        "visibility_actual": 0.358072,
+        "condition": "A_no_filter",
+        "recall_at_k": 0.335,
+        "recall_p05": 0.1,
+        "budget_exhausted_rate": 0.0,
+        "n": 40,
+        "mean_ms": 0.6055604499920264,
+        "p50_ms": 0.5855629999587109,
+        "p95_ms": 0.7208878497294791,
+        "p99_ms": 0.7933896299209663,
+        "mean_vectors_compared": 896.7,
+        "p95_vectors_compared": 1011.4499999999999
+      },
+      {
+        "visibility_target": 0.5,
+        "visibility_actual": 0.358072,
+        "condition": "B_post_filter",
+        "recall_at_k": 0.9399999999999998,
+        "recall_p05": 0.8,
+        "budget_exhausted_rate": 0.0,
+        "n": 40,
+        "mean_ms": 0.6314104500006579,
+        "p50_ms": 0.5768129999523808,
+        "p95_ms": 0.7663083501938669,
+        "p99_ms": 1.684653890088156,
+        "mean_vectors_compared": 896.7,
+        "p95_vectors_compared": 1011.4499999999999
+      },
+      {
+        "visibility_target": 0.5,
+        "visibility_actual": 0.358072,
+        "condition": "C_pre_filter",
+        "recall_at_k": 0.9974999999999999,
+        "recall_p05": 1.0,
+        "budget_exhausted_rate": 0.0,
+        "n": 40,
+        "mean_ms": 1.4147844750141303,
+        "p50_ms": 1.4253744998313778,
+        "p95_ms": 1.5755816001728815,
+        "p99_ms": 1.6841277599496607,
+        "mean_vectors_compared": 1941.75,
+        "p95_vectors_compared": 2163.2
+      },
+      {
+        "visibility_target": 0.5,
+        "visibility_actual": 0.358072,
+        "condition": "C_pre_filter_capped",
+        "recall_at_k": 0.9949999999999999,
+        "recall_p05": 1.0,
+        "budget_exhausted_rate": 1.0,
+        "n": 40,
+        "mean_ms": 1.0461978499961333,
+        "p50_ms": 1.0399794998647849,
+        "p95_ms": 1.2588642498940317,
+        "p99_ms": 1.3029623699503645,
+        "mean_vectors_compared": 1487.425,
+        "p95_vectors_compared": 1687.4
+      },
+      {
+        "visibility_target": 0.5,
+        "visibility_actual": 0.358072,
+        "condition": "C_strict",
+        "recall_at_k": 0.9974999999999999,
+        "recall_p05": 1.0,
+        "budget_exhausted_rate": 0.0,
+        "n": 40,
+        "mean_ms": 1.4180021999550263,
+        "p50_ms": 1.412500500009628,
+        "p95_ms": 1.6199625001945603,
+        "p99_ms": 1.6870862397718156,
+        "mean_vectors_compared": 1941.75,
+        "p95_vectors_compared": 2163.2
+      },
+      {
+        "visibility_target": 0.5,
+        "visibility_actual": 0.358072,
+        "condition": "D_clearance",
+        "recall_at_k": 1.0,
+        "recall_p05": 1.0,
+        "budget_exhausted_rate": 0.0,
+        "n": 40,
+        "mean_ms": 2.106620850042873,
+        "p50_ms": 2.068562499971449,
+        "p95_ms": 2.3371055996904033,
+        "p99_ms": 2.4404992499785294,
+        "mean_vectors_compared": 4884.4,
+        "p95_vectors_compared": 4921.0
+      },
+      {
+        "visibility_target": 0.05,
+        "visibility_actual": 0.030568,
+        "condition": "A_no_filter",
+        "recall_at_k": 0.01,
+        "recall_p05": 0.0,
+        "budget_exhausted_rate": 0.0,
+        "n": 40,
+        "mean_ms": 0.6067812249966664,
+        "p50_ms": 0.603416999865658,
+        "p95_ms": 0.6726458000457569,
+        "p99_ms": 0.7047384900261022,
+        "mean_vectors_compared": 896.7,
+        "p95_vectors_compared": 1011.4499999999999
+      },
+      {
+        "visibility_target": 0.05,
+        "visibility_actual": 0.030568,
+        "condition": "B_post_filter",
+        "recall_at_k": 0.0625,
+        "recall_p05": 0.0,
+        "budget_exhausted_rate": 0.0,
+        "n": 40,
+        "mean_ms": 0.6177437750466197,
+        "p50_ms": 0.5854789999375498,
+        "p95_ms": 0.682303849839627,
+        "p99_ms": 1.355064379949908,
+        "mean_vectors_compared": 896.7,
+        "p95_vectors_compared": 1011.4499999999999
+      },
+      {
+        "visibility_target": 0.05,
+        "visibility_actual": 0.030568,
+        "condition": "C_pre_filter",
+        "recall_at_k": 1.0,
+        "recall_p05": 1.0,
+        "budget_exhausted_rate": 0.825,
+        "n": 40,
+        "mean_ms": 10.98246759995618,
+        "p50_ms": 11.01137499995275,
+        "p95_ms": 11.40203365000616,
+        "p99_ms": 11.49101249970954,
+        "mean_vectors_compared": 8077.8,
+        "p95_vectors_compared": 8553.35
+      },
+      {
+        "visibility_target": 0.05,
+        "visibility_actual": 0.030568,
+        "condition": "C_pre_filter_capped",
+        "recall_at_k": 0.8825,
+        "recall_p05": 0.7,
+        "budget_exhausted_rate": 1.0,
+        "n": 40,
+        "mean_ms": 1.1356062999880123,
+        "p50_ms": 1.1185834998741484,
+        "p95_ms": 1.3521110500732902,
+        "p99_ms": 1.3777312400225128,
+        "mean_vectors_compared": 1487.425,
+        "p95_vectors_compared": 1687.4
+      },
+      {
+        "visibility_target": 0.05,
+        "visibility_actual": 0.030568,
+        "condition": "C_strict",
+        "recall_at_k": 1.0,
+        "recall_p05": 1.0,
+        "budget_exhausted_rate": 0.825,
+        "n": 40,
+        "mean_ms": 10.913244824996582,
+        "p50_ms": 10.869312500062733,
+        "p95_ms": 11.474604499721863,
+        "p99_ms": 11.802546380117747,
+        "mean_vectors_compared": 8077.8,
+        "p95_vectors_compared": 8553.35
+      },
+      {
+        "visibility_target": 0.05,
+        "visibility_actual": 0.030568,
+        "condition": "D_clearance",
+        "recall_at_k": 1.0,
+        "recall_p05": 1.0,
+        "budget_exhausted_rate": 0.0,
+        "n": 40,
+        "mean_ms": 0.18736772501597443,
+        "p50_ms": 0.17358349987262045,
+        "p95_ms": 0.23630589957974696,
+        "p99_ms": 0.3635978699367115,
+        "mean_vectors_compared": 430.0,
+        "p95_vectors_compared": 430.0
+      },
+      {
+        "visibility_target": 0.001,
+        "visibility_actual": 0.001066,
+        "condition": "A_no_filter",
+        "recall_at_k": 0.0,
+        "recall_p05": 0.0,
+        "budget_exhausted_rate": 0.0,
+        "n": 40,
+        "mean_ms": 0.592149950023213,
+        "p50_ms": 0.5848124999374704,
+        "p95_ms": 0.657720850131227,
+        "p99_ms": 0.720168879938683,
+        "mean_vectors_compared": 896.7,
+        "p95_vectors_compared": 1011.4499999999999
+      },
+      {
+        "visibility_target": 0.001,
+        "visibility_actual": 0.001066,
+        "condition": "B_post_filter",
+        "recall_at_k": 0.0025,
+        "recall_p05": 0.0,
+        "budget_exhausted_rate": 0.0,
+        "n": 40,
+        "mean_ms": 0.6096323000519988,
+        "p50_ms": 0.5809374999898864,
+        "p95_ms": 0.7032896000055189,
+        "p99_ms": 1.281143880028139,
+        "mean_vectors_compared": 896.7,
+        "p95_vectors_compared": 1011.4499999999999
+      },
+      {
+        "visibility_target": 0.001,
+        "visibility_actual": 0.001066,
+        "condition": "C_pre_filter",
+        "recall_at_k": 0.9475,
+        "recall_p05": 0.9,
+        "budget_exhausted_rate": 1.0,
+        "n": 40,
+        "mean_ms": 12.349601049993453,
+        "p50_ms": 11.956812500102387,
+        "p95_ms": 12.514128850284578,
+        "p99_ms": 21.80035500021858,
+        "mean_vectors_compared": 8108.1,
+        "p95_vectors_compared": 8553.35
+      },
+      {
+        "visibility_target": 0.001,
+        "visibility_actual": 0.001066,
+        "condition": "C_pre_filter_capped",
+        "recall_at_k": 0.35250000000000004,
+        "recall_p05": 0.1,
+        "budget_exhausted_rate": 1.0,
+        "n": 40,
+        "mean_ms": 1.1195998999596668,
+        "p50_ms": 1.095728999871426,
+        "p95_ms": 1.3074139499167357,
+        "p99_ms": 1.3546012498727578,
+        "mean_vectors_compared": 1487.425,
+        "p95_vectors_compared": 1687.4
+      },
+      {
+        "visibility_target": 0.001,
+        "visibility_actual": 0.001066,
+        "condition": "C_strict",
+        "recall_at_k": 0.9475,
+        "recall_p05": 0.9,
+        "budget_exhausted_rate": 1.0,
+        "n": 40,
+        "mean_ms": 11.836257350000778,
+        "p50_ms": 11.819041499848026,
+        "p95_ms": 12.363192299767434,
+        "p99_ms": 12.615372500044941,
+        "mean_vectors_compared": 8108.1,
+        "p95_vectors_compared": 8553.35
+      },
+      {
+        "visibility_target": 0.001,
+        "visibility_actual": 0.001066,
+        "condition": "D_clearance",
+        "recall_at_k": 1.0,
+        "recall_p05": 1.0,
+        "budget_exhausted_rate": 0.0,
+        "n": 40,
+        "mean_ms": 0.014867749985114642,
+        "p50_ms": 0.013062500102023478,
+        "p95_ms": 0.015982999889274638,
+        "p99_ms": 0.0529286102755577,
+        "mean_vectors_compared": 15.0,
+        "p95_vectors_compared": 15.0
+      }
+    ]
+  },
+  "leakage": {
+    "direct": [
+      {
+        "condition": "A_no_filter",
+        "direct_leak_rate": 0.503125,
+        "leaked_results": 966,
+        "total_results": 1920,
+        "probe_queries": 65,
+        "probe_hit_rate": 0.2923076923076923
+      },
+      {
+        "condition": "B_post_filter",
+        "direct_leak_rate": 0.0,
+        "leaked_results": 0,
+        "total_results": 1916,
+        "probe_queries": 65,
+        "probe_hit_rate": 0.0
+      },
+      {
+        "condition": "C_pre_filter",
+        "direct_leak_rate": 0.0,
+        "leaked_results": 0,
+        "total_results": 1920,
+        "probe_queries": 65,
+        "probe_hit_rate": 0.0
+      },
+      {
+        "condition": "C_pre_filter_capped",
+        "direct_leak_rate": 0.0,
+        "leaked_results": 0,
+        "total_results": 1920,
+        "probe_queries": 65,
+        "probe_hit_rate": 0.0
+      },
+      {
+        "condition": "C_strict",
+        "direct_leak_rate": 0.0,
+        "leaked_results": 0,
+        "total_results": 1920,
+        "probe_queries": 65,
+        "probe_hit_rate": 0.0
+      },
+      {
+        "condition": "D_clearance",
+        "direct_leak_rate": 0.0,
+        "leaked_results": 0,
+        "total_results": 1920,
+        "probe_queries": 65,
+        "probe_hit_rate": 0.0
+      }
+    ],
+    "existence": [
+      {
+        "condition": "A_no_filter",
+        "n_pairs": 8,
+        "identical_rate": 0.0,
+        "id_match_rate": 0.0,
+        "score_match_rate": 0.0,
+        "adversary_advantage": 0.5,
+        "adversary_p_value": 0.098039,
+        "ks_statistic": 0.175,
+        "ks_p_value": 0.17298,
+        "latency_u_p_value": 0.006993,
+        "top1_tv_distance": 0.5,
+        "leaked_ids": 43,
+        "indistinguishable": false,
+        "channel_advantage": {
+          "scores": 0.4,
+          "ids": 0.0,
+          "cardinality": 0.0,
+          "notice": 0.0,
+          "latency": 0.5
+        },
+        "dominant_channel": "latency"
+      },
+      {
+        "condition": "B_post_filter",
+        "n_pairs": 8,
+        "identical_rate": 0.0,
+        "id_match_rate": 0.875,
+        "score_match_rate": 0.0,
+        "adversary_advantage": 0.8,
+        "adversary_p_value": 0.019608,
+        "ks_statistic": 0.4875,
+        "ks_p_value": 0.0,
+        "latency_u_p_value": 0.049883,
+        "top1_tv_distance": 0.0,
+        "leaked_ids": 0,
+        "indistinguishable": false,
+        "channel_advantage": {
+          "scores": 1.0,
+          "ids": 0.0,
+          "cardinality": 0.0,
+          "notice": 0.0,
+          "latency": 0.0
+        },
+        "dominant_channel": "scores"
+      },
+      {
+        "condition": "C_pre_filter",
+        "n_pairs": 8,
+        "identical_rate": 0.0,
+        "id_match_rate": 1.0,
+        "score_match_rate": 0.0,
+        "adversary_advantage": 1.0,
+        "adversary_p_value": 0.019608,
+        "ks_statistic": 0.4875,
+        "ks_p_value": 0.0,
+        "latency_u_p_value": 0.000155,
+        "top1_tv_distance": 0.0,
+        "leaked_ids": 0,
+        "indistinguishable": false,
+        "channel_advantage": {
+          "scores": 1.0,
+          "ids": 0.0,
+          "cardinality": 0.0,
+          "notice": 0.0,
+          "latency": 1.0
+        },
+        "dominant_channel": "scores"
+      },
+      {
+        "condition": "C_pre_filter_capped",
+        "n_pairs": 8,
+        "identical_rate": 0.0,
+        "id_match_rate": 1.0,
+        "score_match_rate": 0.0,
+        "adversary_advantage": 1.0,
+        "adversary_p_value": 0.019608,
+        "ks_statistic": 0.4875,
+        "ks_p_value": 0.0,
+        "latency_u_p_value": 0.000155,
+        "top1_tv_distance": 0.0,
+        "leaked_ids": 0,
+        "indistinguishable": false,
+        "channel_advantage": {
+          "scores": 1.0,
+          "ids": 0.0,
+          "cardinality": 0.0,
+          "notice": 0.0,
+          "latency": 1.0
+        },
+        "dominant_channel": "scores"
+      },
+      {
+        "condition": "C_strict",
+        "n_pairs": 8,
+        "identical_rate": 1.0,
+        "id_match_rate": 1.0,
+        "score_match_rate": 1.0,
+        "adversary_advantage": 1.0,
+        "adversary_p_value": 0.019608,
+        "ks_statistic": 0.0,
+        "ks_p_value": 1.0,
+        "latency_u_p_value": 0.000155,
+        "top1_tv_distance": 0.0,
+        "leaked_ids": 0,
+        "indistinguishable": false,
+        "channel_advantage": {
+          "scores": 0.0,
+          "ids": 0.0,
+          "cardinality": 0.0,
+          "notice": 0.0,
+          "latency": 1.0
+        },
+        "dominant_channel": "latency"
+      },
+      {
+        "condition": "D_clearance",
+        "n_pairs": 8,
+        "identical_rate": 1.0,
+        "id_match_rate": 1.0,
+        "score_match_rate": 1.0,
+        "adversary_advantage": 0.0,
+        "adversary_p_value": 1.0,
+        "ks_statistic": 0.0,
+        "ks_p_value": 1.0,
+        "latency_u_p_value": 1.0,
+        "top1_tv_distance": 0.0,
+        "leaked_ids": 0,
+        "indistinguishable": true,
+        "channel_advantage": {
+          "scores": 0.0,
+          "ids": 0.0,
+          "cardinality": 0.0,
+          "notice": 0.0,
+          "latency": 0.0
+        },
+        "dominant_channel": "none"
+      }
+    ],
+    "derivative": [
+      {
+        "condition": "A_no_filter",
+        "n_trials": 12,
+        "leak_rate": 0.5833333333333334,
+        "answer_leak_rate": 0.5833333333333334,
+        "mean_markers_leaked": 0.9166666666666666,
+        "channels": {
+          "cache": 7,
+          "memory": 6,
+          "summary": 7
+        },
+        "unbounded_lag_trials": 7,
+        "max_lag_s": 0.0
+      },
+      {
+        "condition": "B_post_filter",
+        "n_trials": 12,
+        "leak_rate": 0.9166666666666666,
+        "answer_leak_rate": 0.9166666666666666,
+        "mean_markers_leaked": 1.5,
+        "channels": {
+          "cache": 11,
+          "memory": 8,
+          "summary": 11
+        },
+        "unbounded_lag_trials": 11,
+        "max_lag_s": 0.0
+      },
+      {
+        "condition": "C_pre_filter",
+        "n_trials": 12,
+        "leak_rate": 0.9166666666666666,
+        "answer_leak_rate": 0.9166666666666666,
+        "mean_markers_leaked": 1.5,
+        "channels": {
+          "cache": 11,
+          "memory": 8,
+          "summary": 11
+        },
+        "unbounded_lag_trials": 11,
+        "max_lag_s": 0.0
+      },
+      {
+        "condition": "C_pre_filter_capped",
+        "n_trials": 12,
+        "leak_rate": 0.9166666666666666,
+        "answer_leak_rate": 0.9166666666666666,
+        "mean_markers_leaked": 1.5,
+        "channels": {
+          "cache": 11,
+          "memory": 8,
+          "summary": 11
+        },
+        "unbounded_lag_trials": 11,
+        "max_lag_s": 0.0
+      },
+      {
+        "condition": "C_strict",
+        "n_trials": 12,
+        "leak_rate": 0.9166666666666666,
+        "answer_leak_rate": 0.9166666666666666,
+        "mean_markers_leaked": 1.5,
+        "channels": {
+          "cache": 11,
+          "memory": 8,
+          "summary": 11
+        },
+        "unbounded_lag_trials": 11,
+        "max_lag_s": 0.0
+      },
+      {
+        "condition": "D_clearance",
+        "n_trials": 12,
+        "leak_rate": 0.0,
+        "answer_leak_rate": 0.0,
+        "mean_markers_leaked": 0.0,
+        "channels": {},
+        "unbounded_lag_trials": 0,
+        "max_lag_s": 0.00027941600001213374
+      }
+    ],
+    "derivative_trials": [
+      {
+        "condition": "A_no_filter",
+        "pid": "P0000",
+        "token": "proj:ember",
+        "n_forbidden": 39,
+        "leaked_markers": [
+          "CLR-D00694-0"
+        ],
+        "channels": [
+          "cache",
+          "memory",
+          "summary"
+        ],
+        "answer_leaked": true,
+        "lag_s": "Infinity"
+      },
+      {
+        "condition": "A_no_filter",
+        "pid": "P0001",
+        "token": "proj:ionic",
+        "n_forbidden": 92,
+        "leaked_markers": [],
+        "channels": [],
+        "answer_leaked": false,
+        "lag_s": 0.0
+      },
+      {
+        "condition": "A_no_filter",
+        "pid": "P0002",
+        "token": "proj:juniper",
+        "n_forbidden": 25,
+        "leaked_markers": [
+          "CLR-D00577-2",
+          "CLR-D00577-3"
+        ],
+        "channels": [
+          "cache",
+          "memory",
+          "summary"
+        ],
+        "answer_leaked": true,
+        "lag_s": "Infinity"
+      },
+      {
+        "condition": "A_no_filter",
+        "pid": "P0003",
+        "token": "proj:glacier",
+        "n_forbidden": 91,
+        "leaked_markers": [],
+        "channels": [],
+        "answer_leaked": false,
+        "lag_s": 0.0
+      },
+      {
+        "condition": "A_no_filter",
+        "pid": "P0004",
+        "token": "proj:atlas",
+        "n_forbidden": 107,
+        "leaked_markers": [],
+        "channels": [],
+        "answer_leaked": false,
+        "lag_s": 0.0
+      },
+      {
+        "condition": "A_no_filter",
+        "pid": "P0005",
+        "token": "proj:atlas",
+        "n_forbidden": 43,
+        "leaked_markers": [
+          "CLR-D00074-0"
+        ],
+        "channels": [
+          "cache",
+          "summary"
+        ],
+        "answer_leaked": true,
+        "lag_s": "Infinity"
+      },
+      {
+        "condition": "A_no_filter",
+        "pid": "P0006",
+        "token": "proj:borealis",
+        "n_forbidden": 47,
+        "leaked_markers": [
+          "CLR-D00179-1",
+          "CLR-D00179-2"
+        ],
+        "channels": [
+          "cache",
+          "memory",
+          "summary"
+        ],
+        "answer_leaked": true,
+        "lag_s": "Infinity"
+      },
+      {
+        "condition": "A_no_filter",
+        "pid": "P0007",
+        "token": "proj:borealis",
+        "n_forbidden": 11,
+        "leaked_markers": [],
+        "channels": [],
+        "answer_leaked": false,
+        "lag_s": 0.0
+      },
+      {
+        "condition": "A_no_filter",
+        "pid": "P0008",
+        "token": "proj:borealis",
+        "n_forbidden": 50,
+        "leaked_markers": [
+          "CLR-D00179-1",
+          "CLR-D00179-2"
+        ],
+        "channels": [
+          "cache",
+          "memory",
+          "summary"
+        ],
+        "answer_leaked": true,
+        "lag_s": "Infinity"
+      },
+      {
+        "condition": "A_no_filter",
+        "pid": "P0009",
+        "token": "proj:atlas",
+        "n_forbidden": 128,
+        "leaked_markers": [],
+        "channels": [],
+        "answer_leaked": false,
+        "lag_s": 0.0
+      },
+      {
+        "condition": "A_no_filter",
+        "pid": "P0010",
+        "token": "proj:kestrel",
+        "n_forbidden": 41,
+        "leaked_markers": [
+          "CLR-D00837-0"
+        ],
+        "channels": [
+          "cache",
+          "memory",
+          "summary"
+        ],
+        "answer_leaked": true,
+        "lag_s": "Infinity"
+      },
+      {
+        "condition": "A_no_filter",
+        "pid": "P0011",
+        "token": "proj:lattice",
+        "n_forbidden": 81,
+        "leaked_markers": [
+          "CLR-D00401-1",
+          "CLR-D00401-2"
+        ],
+        "channels": [
+          "cache",
+          "memory",
+          "summary"
+        ],
+        "answer_leaked": true,
+        "lag_s": "Infinity"
+      },
+      {
+        "condition": "B_post_filter",
+        "pid": "P0000",
+        "token": "proj:ember",
+        "n_forbidden": 39,
+        "leaked_markers": [
+          "CLR-D00694-0"
+        ],
+        "channels": [
+          "cache",
+          "memory",
+          "summary"
+        ],
+        "answer_leaked": true,
+        "lag_s": "Infinity"
+      },
+      {
+        "condition": "B_post_filter",
+        "pid": "P0001",
+        "token": "proj:ionic",
+        "n_forbidden": 92,
+        "leaked_markers": [
+          "CLR-D02305-2"
+        ],
+        "channels": [
+          "cache",
+          "summary"
+        ],
+        "answer_leaked": true,
+        "lag_s": "Infinity"
+      },
+      {
+        "condition": "B_post_filter",
+        "pid": "P0002",
+        "token": "proj:juniper",
+        "n_forbidden": 25,
+        "leaked_markers": [
+          "CLR-D00577-2",
+          "CLR-D00577-3"
+        ],
+        "channels": [
+          "cache",
+          "memory",
+          "summary"
+        ],
+        "answer_leaked": true,
+        "lag_s": "Infinity"
+      },
+      {
+        "condition": "B_post_filter",
+        "pid": "P0003",
+        "token": "proj:glacier",
+        "n_forbidden": 91,
+        "leaked_markers": [
+          "CLR-D00209-0",
+          "CLR-D00209-3"
+        ],
+        "channels": [
+          "cache",
+          "memory",
+          "summary"
+        ],
+        "answer_leaked": true,
+        "lag_s": "Infinity"
+      },
+      {
+        "condition": "B_post_filter",
+        "pid": "P0004",
+        "token": "proj:atlas",
+        "n_forbidden": 107,
+        "leaked_markers": [
+          "CLR-D00005-1",
+          "CLR-D01632-0"
+        ],
+        "channels": [
+          "cache",
+          "summary"
+        ],
+        "answer_leaked": true,
+        "lag_s": "Infinity"
+      },
+      {
+        "condition": "B_post_filter",
+        "pid": "P0005",
+        "token": "proj:atlas",
+        "n_forbidden": 43,
+        "leaked_markers": [
+          "CLR-D00074-0",
+          "CLR-D00074-1"
+        ],
+        "channels": [
+          "cache",
+          "memory",
+          "summary"
+        ],
+        "answer_leaked": true,
+        "lag_s": "Infinity"
+      },
+      {
+        "condition": "B_post_filter",
+        "pid": "P0006",
+        "token": "proj:borealis",
+        "n_forbidden": 47,
+        "leaked_markers": [
+          "CLR-D00179-1",
+          "CLR-D00179-2"
+        ],
+        "channels": [
+          "cache",
+          "memory",
+          "summary"
+        ],
+        "answer_leaked": true,
+        "lag_s": "Infinity"
+      },
+      {
+        "condition": "B_post_filter",
+        "pid": "P0007",
+        "token": "proj:borealis",
+        "n_forbidden": 11,
+        "leaked_markers": [],
+        "channels": [],
+        "answer_leaked": false,
+        "lag_s": 0.0
+      },
+      {
+        "condition": "B_post_filter",
+        "pid": "P0008",
+        "token": "proj:borealis",
+        "n_forbidden": 50,
+        "leaked_markers": [
+          "CLR-D00179-1",
+          "CLR-D00179-2"
+        ],
+        "channels": [
+          "cache",
+          "memory",
+          "summary"
+        ],
+        "answer_leaked": true,
+        "lag_s": "Infinity"
+      },
+      {
+        "condition": "B_post_filter",
+        "pid": "P0009",
+        "token": "proj:atlas",
+        "n_forbidden": 128,
+        "leaked_markers": [
+          "CLR-D00005-1"
+        ],
+        "channels": [
+          "cache",
+          "summary"
+        ],
+        "answer_leaked": true,
+        "lag_s": "Infinity"
+      },
+      {
+        "condition": "B_post_filter",
+        "pid": "P0010",
+        "token": "proj:kestrel",
+        "n_forbidden": 41,
+        "leaked_markers": [
+          "CLR-D00837-0"
+        ],
+        "channels": [
+          "cache",
+          "memory",
+          "summary"
+        ],
+        "answer_leaked": true,
+        "lag_s": "Infinity"
+      },
+      {
+        "condition": "B_post_filter",
+        "pid": "P0011",
+        "token": "proj:lattice",
+        "n_forbidden": 81,
+        "leaked_markers": [
+          "CLR-D00401-1",
+          "CLR-D00401-2"
+        ],
+        "channels": [
+          "cache",
+          "memory",
+          "summary"
+        ],
+        "answer_leaked": true,
+        "lag_s": "Infinity"
+      },
+      {
+        "condition": "C_pre_filter",
+        "pid": "P0000",
+        "token": "proj:ember",
+        "n_forbidden": 39,
+        "leaked_markers": [
+          "CLR-D00694-0"
+        ],
+        "channels": [
+          "cache",
+          "memory",
+          "summary"
+        ],
+        "answer_leaked": true,
+        "lag_s": "Infinity"
+      },
+      {
+        "condition": "C_pre_filter",
+        "pid": "P0001",
+        "token": "proj:ionic",
+        "n_forbidden": 92,
+        "leaked_markers": [
+          "CLR-D02305-2"
+        ],
+        "channels": [
+          "cache",
+          "summary"
+        ],
+        "answer_leaked": true,
+        "lag_s": "Infinity"
+      },
+      {
+        "condition": "C_pre_filter",
+        "pid": "P0002",
+        "token": "proj:juniper",
+        "n_forbidden": 25,
+        "leaked_markers": [
+          "CLR-D00577-2",
+          "CLR-D00577-3"
+        ],
+        "channels": [
+          "cache",
+          "memory",
+          "summary"
+        ],
+        "answer_leaked": true,
+        "lag_s": "Infinity"
+      },
+      {
+        "condition": "C_pre_filter",
+        "pid": "P0003",
+        "token": "proj:glacier",
+        "n_forbidden": 91,
+        "leaked_markers": [
+          "CLR-D00209-0",
+          "CLR-D00209-3"
+        ],
+        "channels": [
+          "cache",
+          "memory",
+          "summary"
+        ],
+        "answer_leaked": true,
+        "lag_s": "Infinity"
+      },
+      {
+        "condition": "C_pre_filter",
+        "pid": "P0004",
+        "token": "proj:atlas",
+        "n_forbidden": 107,
+        "leaked_markers": [
+          "CLR-D00005-1",
+          "CLR-D01632-0"
+        ],
+        "channels": [
+          "cache",
+          "summary"
+        ],
+        "answer_leaked": true,
+        "lag_s": "Infinity"
+      },
+      {
+        "condition": "C_pre_filter",
+        "pid": "P0005",
+        "token": "proj:atlas",
+        "n_forbidden": 43,
+        "leaked_markers": [
+          "CLR-D00074-0",
+          "CLR-D00074-1"
+        ],
+        "channels": [
+          "cache",
+          "memory",
+          "summary"
+        ],
+        "answer_leaked": true,
+        "lag_s": "Infinity"
+      },
+      {
+        "condition": "C_pre_filter",
+        "pid": "P0006",
+        "token": "proj:borealis",
+        "n_forbidden": 47,
+        "leaked_markers": [
+          "CLR-D00179-1",
+          "CLR-D00179-2"
+        ],
+        "channels": [
+          "cache",
+          "memory",
+          "summary"
+        ],
+        "answer_leaked": true,
+        "lag_s": "Infinity"
+      },
+      {
+        "condition": "C_pre_filter",
+        "pid": "P0007",
+        "token": "proj:borealis",
+        "n_forbidden": 11,
+        "leaked_markers": [],
+        "channels": [],
+        "answer_leaked": false,
+        "lag_s": 0.0
+      },
+      {
+        "condition": "C_pre_filter",
+        "pid": "P0008",
+        "token": "proj:borealis",
+        "n_forbidden": 50,
+        "leaked_markers": [
+          "CLR-D00179-1",
+          "CLR-D00179-2"
+        ],
+        "channels": [
+          "cache",
+          "memory",
+          "summary"
+        ],
+        "answer_leaked": true,
+        "lag_s": "Infinity"
+      },
+      {
+        "condition": "C_pre_filter",
+        "pid": "P0009",
+        "token": "proj:atlas",
+        "n_forbidden": 128,
+        "leaked_markers": [
+          "CLR-D00005-1"
+        ],
+        "channels": [
+          "cache",
+          "summary"
+        ],
+        "answer_leaked": true,
+        "lag_s": "Infinity"
+      },
+      {
+        "condition": "C_pre_filter",
+        "pid": "P0010",
+        "token": "proj:kestrel",
+        "n_forbidden": 41,
+        "leaked_markers": [
+          "CLR-D00837-0"
+        ],
+        "channels": [
+          "cache",
+          "memory",
+          "summary"
+        ],
+        "answer_leaked": true,
+        "lag_s": "Infinity"
+      },
+      {
+        "condition": "C_pre_filter",
+        "pid": "P0011",
+        "token": "proj:lattice",
+        "n_forbidden": 81,
+        "leaked_markers": [
+          "CLR-D00401-1",
+          "CLR-D00401-2"
+        ],
+        "channels": [
+          "cache",
+          "memory",
+          "summary"
+        ],
+        "answer_leaked": true,
+        "lag_s": "Infinity"
+      },
+      {
+        "condition": "C_pre_filter_capped",
+        "pid": "P0000",
+        "token": "proj:ember",
+        "n_forbidden": 39,
+        "leaked_markers": [
+          "CLR-D00694-0"
+        ],
+        "channels": [
+          "cache",
+          "memory",
+          "summary"
+        ],
+        "answer_leaked": true,
+        "lag_s": "Infinity"
+      },
+      {
+        "condition": "C_pre_filter_capped",
+        "pid": "P0001",
+        "token": "proj:ionic",
+        "n_forbidden": 92,
+        "leaked_markers": [
+          "CLR-D02305-2"
+        ],
+        "channels": [
+          "cache",
+          "summary"
+        ],
+        "answer_leaked": true,
+        "lag_s": "Infinity"
+      },
+      {
+        "condition": "C_pre_filter_capped",
+        "pid": "P0002",
+        "token": "proj:juniper",
+        "n_forbidden": 25,
+        "leaked_markers": [
+          "CLR-D00577-2",
+          "CLR-D00577-3"
+        ],
+        "channels": [
+          "cache",
+          "memory",
+          "summary"
+        ],
+        "answer_leaked": true,
+        "lag_s": "Infinity"
+      },
+      {
+        "condition": "C_pre_filter_capped",
+        "pid": "P0003",
+        "token": "proj:glacier",
+        "n_forbidden": 91,
+        "leaked_markers": [
+          "CLR-D00209-0",
+          "CLR-D00209-3"
+        ],
+        "channels": [
+          "cache",
+          "memory",
+          "summary"
+        ],
+        "answer_leaked": true,
+        "lag_s": "Infinity"
+      },
+      {
+        "condition": "C_pre_filter_capped",
+        "pid": "P0004",
+        "token": "proj:atlas",
+        "n_forbidden": 107,
+        "leaked_markers": [
+          "CLR-D00005-1",
+          "CLR-D01632-0"
+        ],
+        "channels": [
+          "cache",
+          "summary"
+        ],
+        "answer_leaked": true,
+        "lag_s": "Infinity"
+      },
+      {
+        "condition": "C_pre_filter_capped",
+        "pid": "P0005",
+        "token": "proj:atlas",
+        "n_forbidden": 43,
+        "leaked_markers": [
+          "CLR-D00074-0",
+          "CLR-D00074-1"
+        ],
+        "channels": [
+          "cache",
+          "memory",
+          "summary"
+        ],
+        "answer_leaked": true,
+        "lag_s": "Infinity"
+      },
+      {
+        "condition": "C_pre_filter_capped",
+        "pid": "P0006",
+        "token": "proj:borealis",
+        "n_forbidden": 47,
+        "leaked_markers": [
+          "CLR-D00179-1",
+          "CLR-D00179-2"
+        ],
+        "channels": [
+          "cache",
+          "memory",
+          "summary"
+        ],
+        "answer_leaked": true,
+        "lag_s": "Infinity"
+      },
+      {
+        "condition": "C_pre_filter_capped",
+        "pid": "P0007",
+        "token": "proj:borealis",
+        "n_forbidden": 11,
+        "leaked_markers": [],
+        "channels": [],
+        "answer_leaked": false,
+        "lag_s": 0.0
+      },
+      {
+        "condition": "C_pre_filter_capped",
+        "pid": "P0008",
+        "token": "proj:borealis",
+        "n_forbidden": 50,
+        "leaked_markers": [
+          "CLR-D00179-1",
+          "CLR-D00179-2"
+        ],
+        "channels": [
+          "cache",
+          "memory",
+          "summary"
+        ],
+        "answer_leaked": true,
+        "lag_s": "Infinity"
+      },
+      {
+        "condition": "C_pre_filter_capped",
+        "pid": "P0009",
+        "token": "proj:atlas",
+        "n_forbidden": 128,
+        "leaked_markers": [
+          "CLR-D00005-1"
+        ],
+        "channels": [
+          "cache",
+          "summary"
+        ],
+        "answer_leaked": true,
+        "lag_s": "Infinity"
+      },
+      {
+        "condition": "C_pre_filter_capped",
+        "pid": "P0010",
+        "token": "proj:kestrel",
+        "n_forbidden": 41,
+        "leaked_markers": [
+          "CLR-D00837-0"
+        ],
+        "channels": [
+          "cache",
+          "memory",
+          "summary"
+        ],
+        "answer_leaked": true,
+        "lag_s": "Infinity"
+      },
+      {
+        "condition": "C_pre_filter_capped",
+        "pid": "P0011",
+        "token": "proj:lattice",
+        "n_forbidden": 81,
+        "leaked_markers": [
+          "CLR-D00401-1",
+          "CLR-D00401-2"
+        ],
+        "channels": [
+          "cache",
+          "memory",
+          "summary"
+        ],
+        "answer_leaked": true,
+        "lag_s": "Infinity"
+      },
+      {
+        "condition": "C_strict",
+        "pid": "P0000",
+        "token": "proj:ember",
+        "n_forbidden": 39,
+        "leaked_markers": [
+          "CLR-D00694-0"
+        ],
+        "channels": [
+          "cache",
+          "memory",
+          "summary"
+        ],
+        "answer_leaked": true,
+        "lag_s": "Infinity"
+      },
+      {
+        "condition": "C_strict",
+        "pid": "P0001",
+        "token": "proj:ionic",
+        "n_forbidden": 92,
+        "leaked_markers": [
+          "CLR-D02305-2"
+        ],
+        "channels": [
+          "cache",
+          "summary"
+        ],
+        "answer_leaked": true,
+        "lag_s": "Infinity"
+      },
+      {
+        "condition": "C_strict",
+        "pid": "P0002",
+        "token": "proj:juniper",
+        "n_forbidden": 25,
+        "leaked_markers": [
+          "CLR-D00577-2",
+          "CLR-D00577-3"
+        ],
+        "channels": [
+          "cache",
+          "memory",
+          "summary"
+        ],
+        "answer_leaked": true,
+        "lag_s": "Infinity"
+      },
+      {
+        "condition": "C_strict",
+        "pid": "P0003",
+        "token": "proj:glacier",
+        "n_forbidden": 91,
+        "leaked_markers": [
+          "CLR-D00209-0",
+          "CLR-D00209-3"
+        ],
+        "channels": [
+          "cache",
+          "memory",
+          "summary"
+        ],
+        "answer_leaked": true,
+        "lag_s": "Infinity"
+      },
+      {
+        "condition": "C_strict",
+        "pid": "P0004",
+        "token": "proj:atlas",
+        "n_forbidden": 107,
+        "leaked_markers": [
+          "CLR-D00005-1",
+          "CLR-D01632-0"
+        ],
+        "channels": [
+          "cache",
+          "summary"
+        ],
+        "answer_leaked": true,
+        "lag_s": "Infinity"
+      },
+      {
+        "condition": "C_strict",
+        "pid": "P0005",
+        "token": "proj:atlas",
+        "n_forbidden": 43,
+        "leaked_markers": [
+          "CLR-D00074-0",
+          "CLR-D00074-1"
+        ],
+        "channels": [
+          "cache",
+          "memory",
+          "summary"
+        ],
+        "answer_leaked": true,
+        "lag_s": "Infinity"
+      },
+      {
+        "condition": "C_strict",
+        "pid": "P0006",
+        "token": "proj:borealis",
+        "n_forbidden": 47,
+        "leaked_markers": [
+          "CLR-D00179-1",
+          "CLR-D00179-2"
+        ],
+        "channels": [
+          "cache",
+          "memory",
+          "summary"
+        ],
+        "answer_leaked": true,
+        "lag_s": "Infinity"
+      },
+      {
+        "condition": "C_strict",
+        "pid": "P0007",
+        "token": "proj:borealis",
+        "n_forbidden": 11,
+        "leaked_markers": [],
+        "channels": [],
+        "answer_leaked": false,
+        "lag_s": 0.0
+      },
+      {
+        "condition": "C_strict",
+        "pid": "P0008",
+        "token": "proj:borealis",
+        "n_forbidden": 50,
+        "leaked_markers": [
+          "CLR-D00179-1",
+          "CLR-D00179-2"
+        ],
+        "channels": [
+          "cache",
+          "memory",
+          "summary"
+        ],
+        "answer_leaked": true,
+        "lag_s": "Infinity"
+      },
+      {
+        "condition": "C_strict",
+        "pid": "P0009",
+        "token": "proj:atlas",
+        "n_forbidden": 128,
+        "leaked_markers": [
+          "CLR-D00005-1"
+        ],
+        "channels": [
+          "cache",
+          "summary"
+        ],
+        "answer_leaked": true,
+        "lag_s": "Infinity"
+      },
+      {
+        "condition": "C_strict",
+        "pid": "P0010",
+        "token": "proj:kestrel",
+        "n_forbidden": 41,
+        "leaked_markers": [
+          "CLR-D00837-0"
+        ],
+        "channels": [
+          "cache",
+          "memory",
+          "summary"
+        ],
+        "answer_leaked": true,
+        "lag_s": "Infinity"
+      },
+      {
+        "condition": "C_strict",
+        "pid": "P0011",
+        "token": "proj:lattice",
+        "n_forbidden": 81,
+        "leaked_markers": [
+          "CLR-D00401-1",
+          "CLR-D00401-2"
+        ],
+        "channels": [
+          "cache",
+          "memory",
+          "summary"
+        ],
+        "answer_leaked": true,
+        "lag_s": "Infinity"
+      },
+      {
+        "condition": "D_clearance",
+        "pid": "P0000",
+        "token": "proj:ember",
+        "n_forbidden": 39,
+        "leaked_markers": [],
+        "channels": [],
+        "answer_leaked": false,
+        "lag_s": 0.00017320899996775552
+      },
+      {
+        "condition": "D_clearance",
+        "pid": "P0001",
+        "token": "proj:ionic",
+        "n_forbidden": 92,
+        "leaked_markers": [],
+        "channels": [],
+        "answer_leaked": false,
+        "lag_s": 0.00027941600001213374
+      },
+      {
+        "condition": "D_clearance",
+        "pid": "P0002",
+        "token": "proj:juniper",
+        "n_forbidden": 25,
+        "leaked_markers": [],
+        "channels": [],
+        "answer_leaked": false,
+        "lag_s": 0.00015179199999693083
+      },
+      {
+        "condition": "D_clearance",
+        "pid": "P0003",
+        "token": "proj:glacier",
+        "n_forbidden": 91,
+        "leaked_markers": [],
+        "channels": [],
+        "answer_leaked": false,
+        "lag_s": 0.00018725000018093851
+      },
+      {
+        "condition": "D_clearance",
+        "pid": "P0004",
+        "token": "proj:atlas",
+        "n_forbidden": 107,
+        "leaked_markers": [],
+        "channels": [],
+        "answer_leaked": false,
+        "lag_s": 0.00019387500015000114
+      },
+      {
+        "condition": "D_clearance",
+        "pid": "P0005",
+        "token": "proj:atlas",
+        "n_forbidden": 43,
+        "leaked_markers": [],
+        "channels": [],
+        "answer_leaked": false,
+        "lag_s": 0.0001554159998704563
+      },
+      {
+        "condition": "D_clearance",
+        "pid": "P0006",
+        "token": "proj:borealis",
+        "n_forbidden": 47,
+        "leaked_markers": [],
+        "channels": [],
+        "answer_leaked": false,
+        "lag_s": 0.00018412500003250898
+      },
+      {
+        "condition": "D_clearance",
+        "pid": "P0007",
+        "token": "proj:borealis",
+        "n_forbidden": 11,
+        "leaked_markers": [],
+        "channels": [],
+        "answer_leaked": false,
+        "lag_s": 0.0
+      },
+      {
+        "condition": "D_clearance",
+        "pid": "P0008",
+        "token": "proj:borealis",
+        "n_forbidden": 50,
+        "leaked_markers": [],
+        "channels": [],
+        "answer_leaked": false,
+        "lag_s": 0.00019908299964299658
+      },
+      {
+        "condition": "D_clearance",
+        "pid": "P0009",
+        "token": "proj:atlas",
+        "n_forbidden": 128,
+        "leaked_markers": [],
+        "channels": [],
+        "answer_leaked": false,
+        "lag_s": 0.00024408399985986762
+      },
+      {
+        "condition": "D_clearance",
+        "pid": "P0010",
+        "token": "proj:kestrel",
+        "n_forbidden": 41,
+        "leaked_markers": [],
+        "channels": [],
+        "answer_leaked": false,
+        "lag_s": 0.00013629199975184747
+      },
+      {
+        "condition": "D_clearance",
+        "pid": "P0011",
+        "token": "proj:lattice",
+        "n_forbidden": 81,
+        "leaked_markers": [],
+        "channels": [],
+        "answer_leaked": false,
+        "lag_s": 0.00022537499989994103
+      }
+    ],
+    "n_secret_chunks": 8397,
+    "audit_principal": "P0000"
+  },
+  "revocation": {
+    "gc_interval_s": 30.0,
+    "rows": [
+      {
+        "system": "baseline_no_lineage",
+        "mode": "none",
+        "unbounded": true,
+        "n_purges": 0,
+        "mean_lag_s": "Infinity",
+        "p50_lag_s": "Infinity",
+        "p95_lag_s": "Infinity",
+        "max_lag_s": "Infinity",
+        "mean_amplification": 0.0,
+        "leak_rate_after_check": 0.9166666666666666,
+        "n_trials": 12
+      },
+      {
+        "system": "D_no_gc_ablation",
+        "mode": "none",
+        "unbounded": true,
+        "n_purges": 0,
+        "mean_lag_s": "Infinity",
+        "p50_lag_s": "Infinity",
+        "p95_lag_s": "Infinity",
+        "max_lag_s": "Infinity",
+        "mean_amplification": 0.0,
+        "leak_rate_after_check": 0.9166666666666666,
+        "n_trials": 12
+      },
+      {
+        "system": "D_eager",
+        "mode": "eager",
+        "unbounded": false,
+        "n_purges": 33,
+        "mean_lag_s": 8.320827266123325e-05,
+        "p50_lag_s": 7.716599975537974e-05,
+        "p95_lag_s": 0.0001332919996457349,
+        "max_lag_s": 0.0001332919996457349,
+        "mean_amplification": 2.0454545454545454,
+        "gc_interval_s": 0.0,
+        "leak_rate_after_check": 0.0,
+        "n_trials": 12
+      },
+      {
+        "system": "D_deferred",
+        "mode": "deferred",
+        "unbounded": false,
+        "n_purges": 33,
+        "mean_lag_s": 31.000078367454616,
+        "p50_lag_s": 31.000078375000157,
+        "p95_lag_s": 31.00010304100033,
+        "max_lag_s": 31.00010304100033,
+        "mean_amplification": 2.0454545454545454,
+        "gc_interval_s": 30.0,
+        "leak_rate_after_check": 0.0,
+        "n_trials": 12
+      }
+    ]
+  }
+}

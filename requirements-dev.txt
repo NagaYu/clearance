@@ -1,0 +1,23 @@
+# Everything needed to run the benchmark, render the figures, publish the
+# dataset and run the tests. Not installed by the Hugging Face Space.
+
+-r requirements.txt
+
+# Benchmark + figures
+matplotlib>=3.7
+pandas>=2.0
+
+# Dataset publishing (scripts/build_bench.py)
+datasets>=2.18
+huggingface_hub>=0.23
+
+# Tests
+pytest>=7.4
+
+# Optional integrations -- imported lazily, never required to import clearance.
+# Install only what you need:
+#   pip install langchain-core             # LangChain retriever
+#   pip install llama-index-core           # LlamaIndex retriever
+#   pip install qdrant-client              # Qdrant backend
+#   pip install pymilvus                   # Milvus backend
+#   pip install "psycopg[binary]" pgvector # pgvector backend

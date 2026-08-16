@@ -1,0 +1,92 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: tests (py${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.12"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-dev.txt
+
+      - name: Tests
+        run: pytest tests/ -q
+
+      # The suite asserts the four claims on a small corpus; this asserts the
+      # whole harness still runs end to end and writes its artifacts, which is
+      # the part that breaks silently when a metric or figure is refactored.
+      - name: Smoke benchmark
+        run: python -m benchmarks.run --scale smoke --queries 8 --trials 5
+
+      - name: Check the benchmark produced its artifacts
+        run: |
+          test -s benchmarks/results/results.json
+          test -s benchmarks/results/summary.md
+          for f in fig1_derivative_leak fig2_pareto fig3_recall_vs_visibility \
+                   fig4_memory fig5_revocation_lag; do
+            test -s "figures/$f.png" || { echo "missing figures/$f.png"; exit 1; }
+          done
+
+      # Every public function must name the claim it substantiates. This is a
+      # documented property of the codebase, so it is enforced rather than
+      # trusted to review.
+      - name: Claim-tag coverage
+        run: |
+          python - <<'PY'
+          import ast, pathlib, sys
+          CLAIMS = {"leak-containment", "revocation-propagation",
+                    "recall-preservation", "memory-efficiency", "infrastructure"}
+          missing, total = [], 0
+          for p in sorted(pathlib.Path("clearance").rglob("*.py")):
+              for n in ast.walk(ast.parse(p.read_text())):
+                  if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)) \
+                          and not n.name.startswith("_"):
+                      total += 1
+                      d = ast.get_docstring(n) or ""
+                      if not any("Claim: " in d and c in d for c in CLAIMS):
+                          missing.append(f"{p}:{n.name}")
+          print(f"{total} public functions, {len(missing)} missing a claim tag")
+          for m in missing:
+              print("  ", m)
+          sys.exit(1 if missing else 0)
+          PY
+
+  space-imports:
+    name: Space app imports cleanly
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      # Installs requirements.txt only -- the same set the Space gets. Catches
+      # the case where app.py grows a dependency that lives in the dev file.
+      - name: Install runtime deps only
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Build the UI headlessly
+        env:
+          CLEARANCE_SCALE: smoke
+        run: python -c "import app; print('personas:', len(app.PERSONAS))"
