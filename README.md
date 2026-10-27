@@ -20,32 +20,17 @@ tags:
 - synthetic-data
 ---
 
-# Clearance
-
-[![CI](https://github.com/NagaYu/clearance/actions/workflows/ci.yml/badge.svg)](https://github.com/NagaYu/clearance/actions/workflows/ci.yml)
-[![Dataset](https://img.shields.io/badge/%F0%9F%A4%97%20Dataset-clearance--bench-blue)](https://huggingface.co/datasets/NagaYu/clearance-bench)
-[![License](https://img.shields.io/badge/license-Apache--2.0-green)](LICENSE)
-[![Python](https://img.shields.io/badge/python-3.10%2B-blue)](pyproject.toml)
+# Clearance — a leak checker for RAG access control
 
 ### Your ACL filter protects the index. It does not protect the summary you wrote from it yesterday.
 
-Revoke a permission from a RAG system and the vector store stops serving the
-document immediately. The **summary** of that document keeps being served. So
-does the **agent's long-term memory** of it, and the **cached answer** built from
-it. Nothing in a query-time filter reaches them, because nothing in the system
-records that they were made from that document at all.
+Revoke a permission in a RAG system and the vector store stops serving the document immediately. The **summary** of that document keeps being served. So does the **agent's long-term memory** of it, and the **cached answer** built from it — because nothing in the system records that they were made from that document at all.
 
-Clearance is a research prototype that tests one claim:
+Clearance checks a RAG stack for exactly this leak, and prototypes the fix. It partitions a shared vector index *structurally* (one graph per access-equivalence class, so out-of-clearance chunks are unreachable by traversal, not filtered after the fact), records span-level lineage for every derivative, and walks that lineage on revocation so a summary built from five chunks loses the revoked fifth instead of leaking all of it. An existence-leak audit (twin corpora + distinguisher) checks that hidden documents are not inferable from scores, counts or latency either.
 
-> A shared vector index can be *structurally* partitioned so that out-of-clearance
-> chunks are unreachable by graph traversal, revocation propagates transitively
-> to every derivative, and the existence of hidden documents is statistically
-> unobservable — **without** paying for it in recall, latency, or memory.
+Measured on the synthetic medium benchmark (4,000 documents / 14,067 chunks / 600 principals): every filtered baseline — post-filter, pre-filter, even a careful strict pre-filter — leaked **91.7%** of revoked content through derivatives while leaking 0% directly. Clearance measured **0.0%** on both, and existence advantage **0.000** against the strict baseline's 1.000.
 
-All data here is **synthetic** (`clearance.synth`). No real corpora, no real
-ACLs, no real identities.
-
----
+Part of a small guardrails set with Warden (policy decisions + tamper-evident ledger), PromptGate (prompt screening) and ClaimCheck (answer verification). All data here is **synthetic**; no real corpora, ACLs or identities. Research prototype.
 
 ## Three lines
 
